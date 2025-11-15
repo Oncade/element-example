@@ -1,17 +1,18 @@
-package com.mystudio.mygame.rest;
+package com.namazu.example.rest;
 
-import com.mystudio.mygame.model.ExamplePostRequest;
-import com.mystudio.mygame.model.ExamplePostResponse;
-import com.mystudio.mygame.model.ExamplePutRequest;
-import com.mystudio.mygame.model.ExamplePutResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
+import static com.namazu.example.HelloWorldApplication.OPENAPI_TAG;
+
 import java.util.Map;
 
-import static com.mystudio.mygame.HelloWorldApplication.OPENAPI_TAG;
+import com.namazu.example.model.ExamplePostRequest;
+import com.namazu.example.model.ExamplePostResponse;
+import com.namazu.example.model.ExamplePutRequest;
+import com.namazu.example.model.ExamplePutResponse;
 
 @Tag(name = OPENAPI_TAG)
 @Path("/examplecontent")

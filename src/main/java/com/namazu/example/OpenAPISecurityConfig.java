@@ -1,4 +1,4 @@
-package com.mystudio.mygame;
+package com.namazu.example;
 
 import dev.getelements.elements.sdk.model.Headers;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;

@@ -4,13 +4,18 @@
 @ElementDefinition(recursive = true)
 // Enables DI via Guice
 @GuiceElementModule(MyGameModule.class)
+// Allows injecting Mongo SDK from Elements Core
+@ElementPublic
+@ElementDependency("dev.getelements.elements.sdk.mongo")
 // Allows injecting DAO layer from Elements Core
 @ElementDependency("dev.getelements.elements.sdk.dao")
 // Allows injecting Service layer from Elements Core
 @ElementDependency("dev.getelements.elements.sdk.service")
-package com.mystudio.mygame;
+package com.namazu.example;
 
-import com.mystudio.mygame.guice.MyGameModule;
+import com.namazu.example.guice.MyGameModule;
+
+import dev.getelements.elements.sdk.annotation.ElementPublic;
 import dev.getelements.elements.sdk.annotation.ElementDefinition;
 import dev.getelements.elements.sdk.annotation.ElementDependency;
 import dev.getelements.elements.sdk.spi.guice.annotations.GuiceElementModule;

@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>ElementSample</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>com.namazu.example</groupId>
+    <artifactId>Example</artifactId>
+    <version>1.0</version>
 
     <dependencies>
         <!-- Project Dependencies -->
@@ -33,6 +33,16 @@
             <version>${elements.version}</version>
         </dependency>
         <dependency>
+            <groupId>dev.getelements.elements</groupId>
+            <artifactId>sdk-local-maven</artifactId>
+            <version>${elements.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>dev.getelements.elements</groupId>
+            <artifactId>sdk</artifactId>
+            <version>${elements.version}</version> <!-- or whatever version you're targeting -->
+        </dependency>
+        <dependency>
             <groupId>com.google.inject</groupId>
             <artifactId>guice</artifactId>
             <version>${guice.version}</version>
@@ -43,9 +53,9 @@
             <version>${logback.version}</version>
         </dependency>
         <dependency>
-            <groupId>dev.getelements.elements</groupId>
-            <artifactId>sdk-local-maven</artifactId>
-            <version>${elements.version}</version>
+            <groupId>org.mongodb</groupId>
+            <artifactId>mongodb-driver-sync</artifactId>
+            <version>${mongodb.driver.version}</version>
         </dependency>
 
         <!-- Provided Dependencies -->
@@ -310,13 +320,14 @@
         <swagger.version>2.2.22</swagger.version>
         <rs.api>4.0.0</rs.api>
         <guice.version>7.0.0</guice.version>
-        <elements.version>3.4.12</elements.version>
+        <elements.version>3.5.1</elements.version>
         <crossfire.version>1.0.4</crossfire.version>
         <servlet.api>6.1.0</servlet.api>
         <logback.version>1.2.3</logback.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <jakarta.websocket.version>2.1.0</jakarta.websocket.version>
+        <mongodb.driver.version>5.6.1</mongodb.driver.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <element.target.dir>${project.build.directory}/element</element.target.dir>
         <element.distribution.dir>${element.target.dir}/${groupId}.${artifactId}</element.distribution.dir>

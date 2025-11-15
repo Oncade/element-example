@@ -1,6 +1,5 @@
-package com.mystudio.mygame.rest;
+package com.namazu.example.rest;
 
-import com.mystudio.mygame.service.GreetingService;
 import dev.getelements.elements.sdk.Element;
 import dev.getelements.elements.sdk.ElementSupplier;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,8 +11,10 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import static com.mystudio.mygame.HelloWorldApplication.OPENAPI_TAG;
+import static com.namazu.example.HelloWorldApplication.OPENAPI_TAG;
 import static dev.getelements.elements.sdk.jakarta.rs.AuthSchemes.SESSION_SECRET;
+
+import com.namazu.example.service.GreetingService;
 
 
 @Tag(name = OPENAPI_TAG)

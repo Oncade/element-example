@@ -1,8 +1,8 @@
-package com.mystudio.mygame;
+package com.namazu.example;
 
-import com.mystudio.mygame.rest.ExampleContent;
-import com.mystudio.mygame.rest.HelloWorld;
-import com.mystudio.mygame.rest.HelloWithAuthentication;
+import com.namazu.example.rest.ExampleContent;
+import com.namazu.example.rest.HelloWorld;
+import com.namazu.example.rest.HelloWithAuthentication;
 import dev.getelements.elements.sdk.annotation.ElementDefaultAttribute;
 import dev.getelements.elements.sdk.annotation.ElementServiceExport;
 import dev.getelements.elements.sdk.annotation.ElementServiceImplementation;
