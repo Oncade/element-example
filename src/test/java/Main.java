@@ -17,21 +17,21 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         final var elementProperties = new Properties();
-        final var crossfireProperties = new Properties();
+//        final var crossfireProperties = new Properties();
 
         try (final var is = new FileInputStream(ELEMENT_CONFIGURATION_FILE)) {
             elementProperties.load(is);
         }
 
-        try (final var is = new FileInputStream(CROSSFIRE_CONFIGURATION_FILE)) {
-            crossfireProperties.load(is);
-        }
+//        try (final var is = new FileInputStream(CROSSFIRE_CONFIGURATION_FILE)) {
+//            crossfireProperties.load(is);
+//        }
 
         // Create the local instance of the Elements server
         final var local = ElementsLocalBuilder.getDefault()
                 .withElementNamed(
                         "example",
-                        "com.mystudio.mygame",
+                        "com.namazu.example",
                         PropertiesAttributes.wrap(elementProperties))
                 // Uncomment to add the Crossfire element as well
 //                .withElementNamed(
@@ -43,21 +43,21 @@ public class Main {
         // The Data Access Object (DAO) pattern is a structural pattern that allows us to isolate the
         // application/business layer from the persistence layer using an abstract API. Basically, a wrapper
         // for the database.
-        final var dao = local.getRootElementRegistry()
-                .find("dev.getelements.elements.sdk.dao")
-                .findFirst()
-                .get();
-
-        final var userDao = dao
-                .getServiceLocator()
-                .getInstance(UserDao.class);
-
-        final var user = new User();
-        user.setName("myuser");
-        user.setEmail("myuser@mystudio.com");
-        user.setLevel(User.Level.SUPERUSER);
-
-        userDao.createUserWithPassword(user, "mypassword");
+//        final var dao = local.getRootElementRegistry()
+//                .find("dev.getelements.elements.sdk.dao")
+//                .findFirst()
+//                .get();
+//
+//        final var userDao = dao
+//                .getServiceLocator()
+//                .getInstance(UserDao.class);
+//
+//        final var user = new User();
+//        user.setName("myuser");
+//        user.setEmail("myuser@mystudio.com");
+//        user.setLevel(User.Level.SUPERUSER);
+//
+//        userDao.createUserWithPassword(user, "mypassword");
 
         // Put it in a try-with-resources block to ensure clean shutdown.
         try (local) {

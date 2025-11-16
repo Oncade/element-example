@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 import dev.getelements.elements.sdk.mongo.MongoConfigurationService;
 import dev.getelements.elements.sdk.annotation.ElementPublic;
 
-@ElementPublic
+
 public class MongoProvider implements Provider<MongoClient> {
 
     public static final String METADATA_COLLECTION = "oncade_metadata";
