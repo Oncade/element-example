@@ -33,16 +33,6 @@
             <version>${elements.version}</version>
         </dependency>
         <dependency>
-            <groupId>dev.getelements.elements</groupId>
-            <artifactId>sdk-local-maven</artifactId>
-            <version>${elements.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>dev.getelements.elements</groupId>
-            <artifactId>sdk</artifactId>
-            <version>${elements.version}</version> <!-- or whatever version you're targeting -->
-        </dependency>
-        <dependency>
             <groupId>com.google.inject</groupId>
             <artifactId>guice</artifactId>
             <version>${guice.version}</version>
@@ -53,9 +43,9 @@
             <version>${logback.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.mongodb</groupId>
-            <artifactId>mongodb-driver-sync</artifactId>
-            <version>${mongodb.driver.version}</version>
+            <groupId>dev.getelements.elements</groupId>
+            <artifactId>sdk-local-maven</artifactId>
+            <version>${elements.version}</version>
         </dependency>
 
         <!-- Provided Dependencies -->
@@ -107,86 +97,92 @@
             <scope>provided</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.mongodb</groupId>
+            <artifactId>mongodb-driver-sync</artifactId>
+            <version>${mongo.java.driver.version}</version>
+        </dependency>
     </dependencies>
 
-    <profiles>
-        <profile>
-            <id>namazu-crossfire</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <dependencies>
-                <dependency>
-                    <groupId>dev.getelements.elements.crossfire</groupId>
-                    <artifactId>server</artifactId>
-                    <version>${crossfire.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>dev.getelements.elements.crossfire</groupId>
-                    <artifactId>server</artifactId>
-                    <version>${crossfire.version}</version>
-                    <classifier>element</classifier>
-                    <scope>provided</scope>
-                </dependency>
-            </dependencies>
-            <build>
-                <plugins>
-                    <!--
-                    We will likely remove this approach in the future as it has the potential to create classpath pollution.
-                    In order to do so, we need to add more granularity to the SDK loader to allow for more flexible loading.
-                    -->
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-dependency-plugin</artifactId>
-                        <version>3.6.0</version>
-                        <executions>
-                            <execution>
-                                <id>copy-crossfire-libs</id>
-                                <phase>generate-resources</phase>
-                                <goals>
-                                    <goal>copy-dependencies</goal>
-                                </goals>
-                                <configuration>
-                                    <includeScope>provided</includeScope>
-                                    <prependGroupId>true</prependGroupId>
-                                    <includeGroupIds>dev.getelements.elements.crossfire</includeGroupIds>
-                                    <includeArtifactIds>server</includeArtifactIds>
-                                    <excludeClassifiers>element</excludeClassifiers>
-                                    <outputDirectory>${project.build.directory}/element-libs</outputDirectory>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <!--
-                    This makes the Crossfire element show up in a distribution built with this profile.
-                    -->
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-dependency-plugin</artifactId>
-                        <version>3.6.0</version>
-                        <executions>
-                            <execution>
-                                <id>copy-crossfire-element</id>
-                                <phase>generate-resources</phase>
-                                <goals>
-                                    <goal>copy-dependencies</goal>
-                                </goals>
-                                <configuration>
-                                    <includeScope>provided</includeScope>
-                                    <prependGroupId>true</prependGroupId>
-                                    <includeGroupIds>dev.getelements.elements.crossfire</includeGroupIds>
-                                    <includeArtifactIds>server</includeArtifactIds>
-                                    <includeClassifiers>element</includeClassifiers>
-                                    <outputDirectory>${element.target.dir}/dev.getelements.elements.crossfire.server/lib</outputDirectory>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
+    <!--    <profiles>-->
+    <!--        <profile>-->
+    <!--            <id>namazu-crossfire</id>-->
+    <!--            <activation>-->
+    <!--                <activeByDefault>false</activeByDefault>-->
+    <!--            </activation>-->
+    <!--            <dependencies>-->
+    <!--                <dependency>-->
+    <!--                    <groupId>dev.getelements.elements.crossfire</groupId>-->
+    <!--                    <artifactId>server</artifactId>-->
+    <!--                    <version>${crossfire.version}</version>-->
+    <!--                    <scope>provided</scope>-->
+    <!--                </dependency>-->
+    <!--                <dependency>-->
+    <!--                    <groupId>dev.getelements.elements.crossfire</groupId>-->
+    <!--                    <artifactId>server</artifactId>-->
+    <!--                    <version>${crossfire.version}</version>-->
+    <!--                    <classifier>element</classifier>-->
+    <!--                    <scope>provided</scope>-->
+    <!--                </dependency>-->
+    <!--            </dependencies>-->
+    <!--            <build>-->
+    <!--                <plugins>-->
+    <!--                    &lt;!&ndash;-->
+    <!--                    We will likely remove this approach in the future as it has the potential to create classpath pollution.-->
+    <!--                    In order to do so, we need to add more granularity to the SDK loader to allow for more flexible loading.-->
+    <!--                    &ndash;&gt;-->
+    <!--                    <plugin>-->
+    <!--                        <groupId>org.apache.maven.plugins</groupId>-->
+    <!--                        <artifactId>maven-dependency-plugin</artifactId>-->
+    <!--                        <version>3.6.0</version>-->
+    <!--                        <executions>-->
+    <!--                            <execution>-->
+    <!--                                <id>copy-crossfire-libs</id>-->
+    <!--                                <phase>generate-resources</phase>-->
+    <!--                                <goals>-->
+    <!--                                    <goal>copy-dependencies</goal>-->
+    <!--                                </goals>-->
+    <!--                                <configuration>-->
+    <!--                                    <includeScope>provided</includeScope>-->
+    <!--                                    <prependGroupId>true</prependGroupId>-->
+    <!--                                    <includeGroupIds>dev.getelements.elements.crossfire</includeGroupIds>-->
+    <!--                                    <includeArtifactIds>server</includeArtifactIds>-->
+    <!--                                    <excludeClassifiers>element</excludeClassifiers>-->
+    <!--                                    <outputDirectory>${project.build.directory}/element-libs</outputDirectory>-->
+    <!--                                </configuration>-->
+    <!--                            </execution>-->
+    <!--                        </executions>-->
+    <!--                    </plugin>-->
+    <!--                    &lt;!&ndash;-->
+    <!--                    This makes the Crossfire element show up in a distribution built with this profile.-->
+    <!--                    &ndash;&gt;-->
+    <!--                    <plugin>-->
+    <!--                        <groupId>org.apache.maven.plugins</groupId>-->
+    <!--                        <artifactId>maven-dependency-plugin</artifactId>-->
+    <!--                        <version>3.6.0</version>-->
+    <!--                        <executions>-->
+    <!--                            <execution>-->
+    <!--                                <id>copy-crossfire-element</id>-->
+    <!--                                <phase>generate-resources</phase>-->
+    <!--                                <goals>-->
+    <!--                                    <goal>copy-dependencies</goal>-->
+    <!--                                </goals>-->
+    <!--                                <configuration>-->
+    <!--                                    <includeScope>provided</includeScope>-->
+    <!--                                    <prependGroupId>true</prependGroupId>-->
+    <!--                                    <includeGroupIds>dev.getelements.elements.crossfire</includeGroupIds>-->
+    <!--                                    <includeArtifactIds>server</includeArtifactIds>-->
+    <!--                                    <includeClassifiers>element</includeClassifiers>-->
+    <!--                                    <outputDirectory>${element.target.dir}/dev.getelements.elements.crossfire.server/lib</outputDirectory>-->
+    <!--                                </configuration>-->
+    <!--                            </execution>-->
+    <!--                        </executions>-->
+    <!--                    </plugin>-->
+    <!--                </plugins>-->
+    <!--            </build>-->
+    <!--        </profile>-->
+
+    <!--    </profiles>-->
 
     <build>
         <plugins>
@@ -313,6 +309,28 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <!--            <plugin>-->
+            <!--                <groupId>org.apache.maven.plugins</groupId>-->
+            <!--                <artifactId>maven-antrun-plugin</artifactId>-->
+            <!--                <version>3.1.0</version>-->
+            <!--                <executions>-->
+            <!--                    <execution>-->
+            <!--                        <id>bundle-distribution-zip</id>-->
+            <!--                        <phase>package</phase>-->
+            <!--                        <goals>-->
+            <!--                            <goal>run</goal>-->
+            <!--                        </goals>-->
+            <!--                        <configuration>-->
+            <!--                            <target>-->
+            <!--                                <zip destfile="${project.build.directory}/${project.artifactId}-${project.version}.zip">-->
+            <!--                                    <fileset dir="${element.distribution.dir}"/>-->
+            <!--                                </zip>-->
+            <!--                            </target>-->
+            <!--                        </configuration>-->
+            <!--                    </execution>-->
+            <!--                </executions>-->
+            <!--            </plugin>-->
         </plugins>
     </build>
 
@@ -320,14 +338,15 @@
         <swagger.version>2.2.22</swagger.version>
         <rs.api>4.0.0</rs.api>
         <guice.version>7.0.0</guice.version>
-        <elements.version>3.5.1</elements.version>
+        <elements.version>3.5.2</elements.version>
         <crossfire.version>1.0.4</crossfire.version>
         <servlet.api>6.1.0</servlet.api>
         <logback.version>1.2.3</logback.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <jakarta.websocket.version>2.1.0</jakarta.websocket.version>
-        <mongodb.driver.version>5.6.1</mongodb.driver.version>
+        <mongo.java.driver.version>4.10.2</mongo.java.driver.version>
+
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <element.target.dir>${project.build.directory}/element</element.target.dir>
         <element.distribution.dir>${element.target.dir}/${groupId}.${artifactId}</element.distribution.dir>
@@ -335,3 +354,4 @@
     </properties>
 
 </project>
+

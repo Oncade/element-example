@@ -6,31 +6,39 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.MongoIterable;
-import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
+import jakarta.inject.Named;
 import jakarta.inject.Provider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import dev.getelements.elements.sdk.mongo.MongoConfigurationService;
-import dev.getelements.elements.sdk.annotation.ElementPublic;
 
-@ElementPublic
 public class MongoProvider implements Provider<MongoClient> {
 
     public static final String METADATA_COLLECTION = "oncade_metadata";
 
     private final Logger logger = LoggerFactory.getLogger(MongoProvider.class);
 
-    private MongoConfigurationService mongoConfigurationService;
+    private String mongoDbUri;
 
     private MongoClient client;
     private ConnectionString connectionString;
     private String databaseName;
 
-    @PostConstruct
-    public void init() {
-        connectionString = new ConnectionString(mongoConfigurationService.getMongoConfiguration().connectionString());
+    @Override
+    public MongoClient get() {
+        if (client == null) {
+            synchronized (this) {
+                if (client == null) {
+                    initializeClient();
+                }
+            }
+        }
+        return client;
+    }
+
+    private void initializeClient() {
+        connectionString = new ConnectionString(mongoDbUri);
         databaseName = connectionString.getDatabase();
 
         final var settings = MongoClientSettings.builder()
@@ -54,11 +62,6 @@ public class MongoProvider implements Provider<MongoClient> {
         logger.info("Metadata collection '{}' is ready", METADATA_COLLECTION);
     }
 
-    @Override
-    public MongoClient get() {
-        return client;
-    }
-
     private void ensureMetadataCollectionExists(final MongoClient client, final ConnectionString connectionString) {
         final String dbName = connectionString.getDatabase();
         if (dbName == null || dbName.isBlank()) {
@@ -80,8 +83,8 @@ public class MongoProvider implements Provider<MongoClient> {
     }
 
     @Inject
-    public void setMongoConfigurationService(final MongoConfigurationService mongoConfigurationService) {
-        this.mongoConfigurationService = mongoConfigurationService;
+    public void setMongoDbUri(@Named("dev.getelements.elements.mongo.uri") final String mongoDbUri) {
+        this.mongoDbUri = mongoDbUri;
     }
 
 }

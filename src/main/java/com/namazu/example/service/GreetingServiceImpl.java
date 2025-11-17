@@ -5,6 +5,8 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.ReplaceOptions;
+import com.namazu.example.mongo.MongoProvider;
+
 import dev.getelements.elements.sdk.model.user.User;
 import dev.getelements.elements.sdk.service.user.UserService;
 import jakarta.inject.Inject;
@@ -15,6 +17,8 @@ import static com.namazu.example.mongo.MongoProvider.METADATA_COLLECTION;
 import java.util.Objects;
 import java.util.Optional;
 import org.bson.Document;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class GreetingServiceImpl implements GreetingService {
 
@@ -22,8 +26,11 @@ public class GreetingServiceImpl implements GreetingService {
     private static final String KEY_FIELD = "key";
     private static final String VALUE_FIELD = "value";
 
+    private final Logger logger = LoggerFactory.getLogger(MongoProvider.class);
+
     private UserService userService;
-    // private MongoCollection<Document> metadataCollection;
+    private MongoClient mongoClient;
+    private MongoCollection<Document> metadataCollection;
 
     public UserService getUserService() {
         return userService;
@@ -34,22 +41,23 @@ public class GreetingServiceImpl implements GreetingService {
         this.userService = userService;
     }
 
-    // @Inject
-    // public void setMongoDependencies(final MongoClient mongoClient,
-    //                                  @Named("dev.getelements.elements.mongo.uri") final String mongoUri) {
-    //     Objects.requireNonNull(mongoClient, "Mongo client must not be null");
-    //     Objects.requireNonNull(mongoUri, "Mongo URI must not be null");
+    @Inject
+    public void setMongoDependencies(final MongoClient mongoClient,
+                                     @Named("dev.getelements.elements.mongo.uri") final String mongoUri) {
+        Objects.requireNonNull(mongoClient, "Mongo client must not be null");
+        Objects.requireNonNull(mongoUri, "Mongo URI must not be null");
 
-    //     final ConnectionString connectionString = new ConnectionString(mongoUri);
-    //     final String databaseName = connectionString.getDatabase();
-    //     if (databaseName == null || databaseName.isBlank()) {
-    //         throw new IllegalStateException("Mongo URI must include a database name.");
-    //     }
+        final ConnectionString connectionString = new ConnectionString(mongoUri);
+        final String databaseName = connectionString.getDatabase();
+        if (databaseName == null || databaseName.isBlank()) {
+            throw new IllegalStateException("Mongo URI must include a database name.");
+        }
 
-    //     this.metadataCollection = mongoClient
-    //             .getDatabase(databaseName)
-    //             .getCollection(METADATA_COLLECTION);
-    // }
+        this.mongoClient = mongoClient;
+        this.metadataCollection = mongoClient
+                .getDatabase(databaseName)
+                .getCollection(METADATA_COLLECTION);
+    }
 
     @Override
     public String getGreeting() {
@@ -65,27 +73,17 @@ public class GreetingServiceImpl implements GreetingService {
 
     @Override
     public Optional<Object> getMetadataValue(final String key) {
-        return Optional.empty();
+        Objects.requireNonNull(key, "Metadata key must not be null");
+        final Document result = metadataCollection.find(Filters.eq(KEY_FIELD, key)).first();
+        return Optional.ofNullable(result).map(document -> document.get(VALUE_FIELD));
     }
 
     @Override
     public void putMetadataValue(final String key, final Object value) {
-        
+        Objects.requireNonNull(key, "Metadata key must not be null");
+        Objects.requireNonNull(value, "Metadata value must not be null");
+
+        final Document document = new Document(KEY_FIELD, key).append(VALUE_FIELD, value);
+        metadataCollection.replaceOne(Filters.eq(KEY_FIELD, key), document, UPSERT_OPTIONS);
     }
-
-    // @Override
-    // public Optional<Object> getMetadataValue(final String key) {
-    //     Objects.requireNonNull(key, "Metadata key must not be null");
-    //     final Document result = metadataCollection.find(Filters.eq(KEY_FIELD, key)).first();
-    //     return Optional.ofNullable(result).map(document -> document.get(VALUE_FIELD));
-    // }
-
-    // @Override
-    // public void putMetadataValue(final String key, final Object value) {
-    //     Objects.requireNonNull(key, "Metadata key must not be null");
-    //     Objects.requireNonNull(value, "Metadata value must not be null");
-
-    //     final Document document = new Document(KEY_FIELD, key).append(VALUE_FIELD, value);
-    //     metadataCollection.replaceOne(Filters.eq(KEY_FIELD, key), document, UPSERT_OPTIONS);
-    // }
 }

@@ -5,7 +5,6 @@
 // Enables DI via Guice
 @GuiceElementModule(MyGameModule.class)
 // Allows injecting Mongo SDK from Elements Core
-@ElementPublic
 @ElementDependency("dev.getelements.elements.sdk.mongo")
 // Allows injecting DAO layer from Elements Core
 @ElementDependency("dev.getelements.elements.sdk.dao")
