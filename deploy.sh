@@ -3,7 +3,7 @@
 set -euo pipefail
 
 echo -n "Building..."
-mvn clean package -DskipTests > /dev/null
+mvn clean package -DskipTest
 echo "OK"
 
 cd example
